@@ -1,0 +1,41 @@
+[project]
+name = "worldcup-backend"
+version = "0.1.0"
+description = "FastAPI backend for the 2026 World Cup pick'em platform."
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.13.2",
+    "fastapi>=0.115.0",
+    "pydantic-settings>=2.4.0",
+    "psycopg[binary]>=3.2.1",
+    "sqlalchemy>=2.0.32",
+    "uvicorn[standard]>=0.30.6",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27.2",
+    "mypy>=1.11.2",
+    "pytest>=8.3.2,<9",
+    "ruff>=0.6.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = []
+strict = true
+warn_unused_ignores = true
+warn_return_any = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
